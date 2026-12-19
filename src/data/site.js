@@ -155,6 +155,7 @@ export const projects = [
     slug: "autosmarts",
     title: "AutoSmarts",
     url: "https://autosmarts.co/en",
+    screenshot: "/projects/autosmarts.png",
   },
   {
     slug: "elite-infotech",
@@ -165,11 +166,12 @@ export const projects = [
     slug: "cliffton-park-club",
     title: "Cliffton Park Club",
     url: "https://clifftonparkclub.com/",
+    screenshot: "/projects/cliffton-park-club.png",
   },
 ].map((project) => ({
   ...project,
   category: "Website",
   status: "Live",
   summary: "Visit the live website",
-  screenshot: `/projects/${project.slug}.jpg`,
+  screenshot: project.screenshot || `/projects/${project.slug}.jpg`,
 }));
