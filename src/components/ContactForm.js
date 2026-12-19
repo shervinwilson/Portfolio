@@ -1,6 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { site } from "@/data/site";
+
+function createMailto({ name, email, message }) {
+  const subject = `Portfolio contact from ${name}`;
+  const body = `From: ${name} <${email}>\n\n${message}`;
+  const params = new URLSearchParams({ subject, body });
+
+  return `mailto:${site.email}?${params.toString()}`;
+}
 
 export default function ContactForm() {
   const [status, setStatus] = useState({ state: "idle", message: "" });
@@ -21,7 +30,11 @@ export default function ContactForm() {
       const json = await res.json().catch(() => ({}));
 
       if (!res.ok) {
-        throw new Error(json.error || "Something went wrong. Please try again.");
+        const error = new Error(
+          json.error || "Something went wrong. Please try again."
+        );
+        error.status = res.status;
+        throw error;
       }
 
       form.reset();
@@ -30,7 +43,12 @@ export default function ContactForm() {
         message: "Message sent. I'll reply by email soon.",
       });
     } catch (error) {
-      setStatus({ state: "error", message: error.message });
+      setStatus({
+        state: "error",
+        message: error.message,
+        fallbackHref:
+          !error.status || error.status >= 500 ? createMailto(data) : "",
+      });
     }
   }
 
@@ -81,6 +99,12 @@ export default function ContactForm() {
         aria-live="polite"
       >
         {status.message}
+        {status.fallbackHref && (
+          <>
+            {" "}
+            <a href={status.fallbackHref}>Open your email app to send it</a>.
+          </>
+        )}
       </p>
     </form>
   );

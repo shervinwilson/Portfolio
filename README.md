@@ -68,18 +68,23 @@ used as a fallback when `NEXT_PUBLIC_SITE_URL` is not set.
 
 The contact form sends mail through [Resend](https://resend.com). Set
 `RESEND_API_KEY` and `CONTACT_FROM_EMAIL` in `.env.local` and in the production
-deployment. `CONTACT_TO_EMAIL` defaults to `shervinwilson379@gmail.com`. For
-production delivery, verify your sending domain with Resend and use an address
-on that domain as `CONTACT_FROM_EMAIL`.
+deployment. On Vercel, add them under **Project Settings → Environment
+Variables**, apply them to Production, then redeploy. Keep the API key in
+environment-variable settings; never commit it. `CONTACT_TO_EMAIL` defaults to
+`shervinwilson379@gmail.com`.
 
 ```
 RESEND_API_KEY=...
 CONTACT_TO_EMAIL=you@yourdomain.com
-CONTACT_FROM_EMAIL="Portfolio <onboarding@resend.dev>"
+CONTACT_FROM_EMAIL="Portfolio <hello@your-verified-domain.com>"
 ```
 
-Without the Resend settings, the form reports that email delivery is not
-configured. Messages are not stored or logged as successful submissions.
+For live delivery to arbitrary visitors, verify a domain you control in Resend
+and use a sender address on that domain for `CONTACT_FROM_EMAIL`. Resend's
+`onboarding@resend.dev` sender is for testing and is restricted to verified
+recipients. If server delivery is unavailable, the form offers a prefilled
+email-app fallback. Messages are not stored or logged as successful
+submissions.
 
 ## Deploy
 
