@@ -21,6 +21,9 @@ export default function Footer() {
             <li><Link href="/#work">Work</Link></li>
             <li><Link href="/blog">Blog</Link></li>
             <li><Link href="/about">About</Link></li>
+            <li>
+              <Link href="/web-developer-kannur">Web developer in Kannur</Link>
+            </li>
           </ul>
         </nav>
         <ul className="footer__links">

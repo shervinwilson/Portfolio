@@ -41,6 +41,9 @@ export const metadata = {
   applicationName: site.name,
   creator: site.name,
   publisher: site.name,
+  verification: {
+    google: "biAQQI3xkRRoqxf9qBJzvUZN6qWpuxHbb2cqeUwkE8g",
+  },
   robots: {
     index: true,
     follow: true,

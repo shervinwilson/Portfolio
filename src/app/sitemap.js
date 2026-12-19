@@ -19,6 +19,11 @@ export default async function sitemap() {
     { path: "/about", changeFrequency: "monthly", priority: 0.7 },
     { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
     { path: "/contact", changeFrequency: "yearly", priority: 0.5 },
+    {
+      path: "/web-developer-kannur",
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
   ];
 
   return [

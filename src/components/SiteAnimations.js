@@ -61,8 +61,8 @@ export default function SiteAnimations() {
         const services = document.querySelector(".services-section");
         if (services) {
           rise(all(".services__head > *"), services, { stagger: 0.1 });
-          all(".service-row").forEach((row) => rise([row], row));
         }
+        all(".service-row").forEach((row) => rise([row], row));
 
         // About text and facts.
         const about = document.querySelector(".about");
