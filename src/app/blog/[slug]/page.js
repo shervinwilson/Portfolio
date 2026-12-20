@@ -2,15 +2,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { notFound } from "next/navigation";
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { urlFor } from "@/sanity/lib/image";
 import { POST_QUERY } from "@/sanity/queries";
 import { createPageMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
-
 async function getPost(slug) {
-  return client.fetch(POST_QUERY, { slug }, { next: { revalidate: 60 } });
+  const { data } = await sanityFetch({
+    query: POST_QUERY,
+    params: { slug },
+    stega: false,
+  });
+  return data;
 }
 
 function formatDate(value) {

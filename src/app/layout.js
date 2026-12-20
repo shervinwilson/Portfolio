@@ -1,5 +1,6 @@
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
+import { SanityLive } from "@/sanity/lib/live";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SiteAnimations from "@/components/SiteAnimations";
@@ -106,6 +107,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <SiteAnimations />
         <PageTransition />
+        <SanityLive />
       </body>
     </html>
   );
