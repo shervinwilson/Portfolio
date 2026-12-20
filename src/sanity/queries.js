@@ -15,6 +15,8 @@ export const POST_QUERY = defineQuery(/* groq */ `
   *[_type == "post" && slug.current == $slug][0] {
     _id,
     title,
+    metaTitle,
+    metaDescription,
     "slug": slug.current,
     publishedAt,
     "excerpt": pt::text(body),

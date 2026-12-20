@@ -28,10 +28,13 @@ export async function generateMetadata({ params }) {
   const post = await getPost(slug);
   if (!post) return {};
 
+  const excerptDescription = post.excerpt?.replace(/\s+/g, " ").trim().slice(0, 160);
+
   return createPageMetadata({
-    title: post.title,
+    title: post.metaTitle?.trim() || post.title,
     description:
-      post.excerpt?.replace(/\s+/g, " ").trim().slice(0, 160) ||
+      post.metaDescription?.trim() ||
+      excerptDescription ||
       `Read ${post.title} by Shervin Wilson.`,
     path: `/blog/${post.slug}`,
     type: "article",

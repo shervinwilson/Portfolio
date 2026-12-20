@@ -50,6 +50,19 @@ export const postType = defineType({
       name: 'body',
       type: 'blockContent',
     }),
+    defineField({
+      name: 'metaTitle',
+      title: 'Meta title',
+      type: 'string',
+      description: 'Optional title override for search results and social previews.',
+    }),
+    defineField({
+      name: 'metaDescription',
+      title: 'Meta description',
+      type: 'text',
+      rows: 3,
+      description: 'Optional description override for search results and social previews.',
+    }),
   ],
   preview: {
     select: {
