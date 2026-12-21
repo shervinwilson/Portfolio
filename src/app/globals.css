@@ -938,6 +938,7 @@ button {
 }
 
 .blog-article {
+  max-width: none;
   padding-bottom: clamp(3rem, 8vw, 6rem);
 }
 
@@ -952,9 +953,9 @@ button {
 
 .blog-cover {
   display: grid;
-  place-items: center;
+  place-items: center start;
   width: 100%;
-  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
 }
 
 .blog-cover img {
@@ -967,7 +968,9 @@ button {
 }
 
 .blog-body {
-  margin-inline: auto;
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
   font-size: 1.125rem;
   line-height: 1.78;
 }
@@ -1012,7 +1015,7 @@ button {
 
 .blog-body figure {
   width: 100%;
-  margin: 2.5rem auto;
+  margin: 2.5rem 0;
 }
 
 .blog-body figure img {
