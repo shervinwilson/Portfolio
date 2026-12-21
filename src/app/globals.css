@@ -953,9 +953,9 @@ button {
 
 .blog-cover {
   display: grid;
-  place-items: center start;
+  place-items: center;
   width: 100%;
-  margin: 0 0 clamp(2.5rem, 5vw, 4rem);
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
 }
 
 .blog-cover img {
@@ -964,6 +964,7 @@ button {
   height: auto;
   max-height: 460px;
   object-fit: contain;
+  object-position: left center;
   border-radius: var(--radius);
 }
 
@@ -977,6 +978,10 @@ button {
 
 .blog-body > * + * {
   margin-top: 1.5rem;
+}
+
+.blog-body p {
+  max-width: none;
 }
 
 .blog-body h2 {
@@ -1034,6 +1039,7 @@ button {
 
   .blog-cover img {
     max-height: 340px;
+    object-position: center;
   }
 
   .blog-body {

@@ -97,11 +97,11 @@ export default async function BlogPostPage({ params }) {
       {post.mainImage?.asset && mainImageDimensions && (
         <figure className="blog-cover">
           <Image
-            src={urlFor(post.mainImage).width(1200).url()}
+            src={urlFor(post.mainImage).width(mainImageDimensions.width).url()}
             width={mainImageDimensions.width}
             height={mainImageDimensions.height}
             alt={post.mainImage.alt || ""}
-            sizes="(max-width: 700px) calc(100vw - 40px), 840px"
+            sizes="(max-width: 700px) calc(100vw - 40px), 100vw"
             priority
           />
         </figure>
