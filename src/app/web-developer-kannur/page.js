@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { site } from "@/data/site";
+import WorkIndex from "@/components/WorkIndex";
+import { projects, site } from "@/data/site";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -49,9 +50,47 @@ const faqs = [
   },
 ];
 
+const clientLogoExtensions = {
+  "colourland-uae": "png",
+  "kjp-designs": "png",
+  mercian: "png",
+  "living-water-dentistry": "png",
+  "pacific-supply-fzco": "png",
+  haidabim: "png",
+  "katara-limousine": "jpg",
+  bosq: "png",
+  "iretex-premier": "webp",
+  "global-medilink": "png",
+  "aman-abs": "svg",
+  "mcc-global": "webp",
+  herbartizan: "svg",
+  "neerozhukkil-vaidyasala": "png",
+  "charter-247": "png",
+  autosmarts: "svg",
+  "elite-infotech": "jpg",
+  "cliffton-park-club": "webp",
+};
+
+const faviconFallbacks = new Set([
+  "colourland-uae",
+  "kjp-designs",
+  "mercian",
+  "living-water-dentistry",
+  "pacific-supply-fzco",
+  "katara-limousine",
+  "bosq",
+  "charter-247",
+]);
+
+const clientLogos = projects.map((project) => ({
+  ...project,
+  logo: `/client-logos/${project.slug}.${clientLogoExtensions[project.slug]}`,
+  favicon: faviconFallbacks.has(project.slug),
+}));
+
 export default function WebDeveloperKannurPage() {
   return (
-    <>
+    <div className="kannur-page">
       <div className="container">
       <header className="page-head">
         <h1>Web developer in Kannur</h1>
@@ -62,7 +101,7 @@ export default function WebDeveloperKannurPage() {
         </p>
         <div className="actions">
           <Link href="/contact" className="btn btn--solid">
-            Tell me about your website
+            Let&apos;s talk
           </Link>
         </div>
       </header>
@@ -107,6 +146,72 @@ export default function WebDeveloperKannurPage() {
         </div>
       </section>
 
+      <section
+        className="client-logos section section--tight"
+        aria-labelledby="client-logos-title"
+      >
+        <div className="section__head">
+          <div>
+            <p className="services__eyebrow">Selected clients /</p>
+            <h2 id="client-logos-title">Businesses I&apos;ve worked with.</h2>
+          </div>
+        </div>
+        <div
+          className="client-logos__viewport"
+          role="region"
+          aria-label="Client logos"
+          tabIndex={0}
+        >
+          <div className="client-logos__track">
+            {[false, true].map((isDuplicate) => (
+              <ul
+                className="client-logos__group"
+                key={String(isDuplicate)}
+                aria-hidden={isDuplicate || undefined}
+              >
+                {clientLogos.map((client) => (
+                  <li
+                    className={
+                      client.favicon
+                        ? "client-logos__item client-logos__item--favicon"
+                        : "client-logos__item"
+                    }
+                    key={client.slug}
+                  >
+                    {client.favicon ? (
+                      <div className="client-logos__fallback">
+                        <span className="client-logos__icon">
+                          <Image
+                            src={client.logo}
+                            alt=""
+                            fill
+                            sizes="40px"
+                            loading="eager"
+                          />
+                        </span>
+                        <span className="client-logos__name">
+                          {client.title}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="client-logos__image">
+                        <Image
+                          src={client.logo}
+                          alt={isDuplicate ? "" : `${client.title} logo`}
+                          fill
+                          sizes="(max-width: 700px) 128px, 192px"
+                          loading="eager"
+                        />
+                      </span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section" aria-labelledby="services-title">
         <div className="section__head">
           <div>
@@ -133,7 +238,41 @@ export default function WebDeveloperKannurPage() {
           ))}
         </div>
       </section>
+      </div>
 
+      <section
+        className="section kannur-selected-work"
+        aria-labelledby="selected-work-title"
+      >
+        <div className="container">
+          <div className="section__head">
+            <div>
+              <p className="services__eyebrow">Recent projects /</p>
+              <h2 id="selected-work-title">Selected work.</h2>
+            </div>
+          </div>
+          <WorkIndex projects={projects.slice(0, 4)} />
+        </div>
+      </section>
+
+      <section
+        className="section section--cta section--cta-mid"
+        aria-labelledby="mid-contact-title"
+      >
+        <div className="container">
+          <div className="contact">
+            <p className="contact__eyebrow">Have a project in Kannur? /</p>
+            <h2 id="mid-contact-title">Let&apos;s talk about your website.</h2>
+            <div className="actions">
+              <Link href="/contact" className="btn btn--solid">
+                Let&apos;s talk
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="container">
       <section className="section" aria-labelledby="process-title">
         <div className="process__head">
           <div>
@@ -212,6 +351,6 @@ export default function WebDeveloperKannurPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
