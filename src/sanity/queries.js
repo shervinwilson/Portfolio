@@ -4,7 +4,7 @@ export const POSTS_QUERY = defineQuery(/* groq */ `
   *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {
     _id,
     title,
-    "slug": slug.current,
+    "slug": string::split(slug.current, " ")[0],
     publishedAt,
     "excerpt": pt::text(body),
     "categories": categories[]->title
@@ -12,12 +12,12 @@ export const POSTS_QUERY = defineQuery(/* groq */ `
 `);
 
 export const POST_QUERY = defineQuery(/* groq */ `
-  *[_type == "post" && slug.current == $slug][0] {
+  *[_type == "post" && string::split(slug.current, " ")[0] == $slug][0] {
     _id,
     title,
     metaTitle,
     metaDescription,
-    "slug": slug.current,
+    "slug": string::split(slug.current, " ")[0],
     publishedAt,
     "excerpt": pt::text(body),
     author->{name},

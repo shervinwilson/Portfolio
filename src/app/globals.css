@@ -938,17 +938,14 @@ button {
 }
 
 .blog-article {
-  max-width: 1120px;
   padding-bottom: clamp(3rem, 8vw, 6rem);
 }
 
 .blog-head {
-  max-width: 760px;
   margin-inline: auto;
 }
 
 .blog-head h1 {
-  max-width: 20ch;
   font-size: 3.5rem;
   line-height: 1.08;
 }
@@ -957,7 +954,6 @@ button {
   display: grid;
   place-items: center;
   width: 100%;
-  max-width: 840px;
   margin: 0 auto clamp(2.5rem, 5vw, 4rem);
 }
 
@@ -971,7 +967,6 @@ button {
 }
 
 .blog-body {
-  max-width: 680px;
   margin-inline: auto;
   font-size: 1.125rem;
   line-height: 1.78;
@@ -1017,7 +1012,6 @@ button {
 
 .blog-body figure {
   width: 100%;
-  max-width: 640px;
   margin: 2.5rem auto;
 }
 
